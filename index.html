@@ -1,1 +1,664 @@
-f
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automated Crypto Trading Bot</title>
+<meta name="description" content="Automated crypto trading bot for Web3 wallets. DCA, Grid and Momentum bots work 24/7 while your coins stay exactly where they are.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#03080F">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Automated Crypto Trading Bot">
+<meta property="og:title" content="Automated Crypto Trading Bot">
+<meta property="og:description" content="DCA, Grid and Momentum bots working 24/7 from your Web3 wallet.">
+<meta property="og:image" content="assets/bot.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="prefetch" href="dashboard/" as="document">
+<script type="speculationrules">
+{"prerender":[{"source":"list","urls":["dashboard/"],"eagerness":"immediate"}]}
+</script>
+<script>document.documentElement.className=document.documentElement.className.replace('no-js','js');</script>
+<style>
+@font-face{font-family:'Geist';src:url('fonts/geist-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'GeistMono';src:url('fonts/geist-mono-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+
+:root{
+  --bg:#03080F; --bg-2:#061018; --panel:#081522; --panel-2:#0B1D2B;
+  --line:rgba(190,235,220,.11); --line-2:rgba(190,235,220,.06);
+  --ink:#E9F2EF; --ink-2:#93A8AC; --ink-3:#5D7076;
+  --mint:#3DE68B; --mint-d:#22C971; --cyan:#38D9E0; --rose:#FF6B6B;
+  --glow:rgba(61,230,139,.42);
+  --f:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --fm:'GeistMono',ui-monospace,SFMono-Regular,Consolas,monospace;
+  --r-lg:24px; --r-md:16px; --r-sm:10px;
+  --pad:clamp(66px,8vw,116px);
+  --gut:clamp(22px,4vw,42px);
+  --maxw:1220px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:92px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input{font:inherit}
+::selection{background:var(--mint);color:#03080F}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:4px}
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--mint);color:#03080F;padding:12px 18px;border-radius:0 0 10px 0;font-weight:600}
+.skip:focus{left:0}
+
+h1{font-size:clamp(2.7rem,6.4vw,4.9rem);line-height:1;letter-spacing:-.045em;font-weight:640;text-wrap:balance}
+h2{font-size:clamp(1.95rem,4vw,3rem);line-height:1.06;letter-spacing:-.038em;font-weight:620;text-wrap:balance}
+h3{font-size:1.14rem;line-height:1.3;letter-spacing:-.02em;font-weight:620}
+.lead{font-size:1.08rem;color:var(--ink-2);max-width:54ch;text-wrap:pretty}
+.kick{display:inline-flex;align-items:center;gap:9px;font-family:var(--fm);font-size:.7rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--mint)}
+.mn{font-family:var(--fm);font-variant-numeric:tabular-nums}
+.gr{color:var(--mint)}
+
+.hdr{position:sticky;top:0;z-index:80;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+.hdr.stuck{background:rgba(3,8,15,.82);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom-color:var(--line-2)}
+.hdr__in{display:flex;align-items:center;gap:26px;height:76px}
+.brand{display:inline-flex;align-items:center;gap:11px;font-weight:680;letter-spacing:-.02em;font-size:1.05rem}
+.nav{margin-left:auto}
+.nav ul{display:flex;align-items:center;gap:28px}
+.nav a{font-size:.94rem;color:var(--ink-2);transition:color .2s}
+.nav a:hover{color:var(--mint)}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;place-items:center}
+.burger span{display:block;width:16px;height:1.6px;background:var(--ink);margin:3.4px auto;border-radius:2px;transition:.3s var(--ease)}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding-inline:28px;border-radius:14px;
+  font-size:1rem;font-weight:660;letter-spacing:-.01em;border:1px solid transparent;
+  transition:transform .2s var(--ease),box-shadow .32s var(--ease),background .24s,border-color .24s,color .24s}
+.btn--p{background:var(--mint);color:#03130A;box-shadow:0 16px 38px -16px var(--glow)}
+.btn--p:hover{background:#54F0A0;transform:translateY(-2px);box-shadow:0 24px 50px -18px var(--glow)}
+.btn--p:active{transform:translateY(0)}
+.btn--g{border-color:var(--line);color:var(--ink);background:rgba(255,255,255,.02)}
+.btn--g:hover{border-color:rgba(190,235,220,.32);background:rgba(255,255,255,.05);transform:translateY(-2px)}
+.btn--sm{height:44px;padding-inline:18px;font-size:.9rem;border-radius:12px}
+.arw{width:16px;height:16px;flex:none;transition:transform .25s var(--ease)}
+.btn:hover .arw{transform:translateX(4px)}
+
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.js .d1{transition-delay:.09s}.js .d2{transition-delay:.18s}.js .d3{transition-delay:.27s}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+
+.hero{position:relative;overflow:hidden;padding-block:clamp(36px,4vw,56px) clamp(48px,6vw,76px)}
+.hero::before{content:"";position:absolute;left:52%;top:-16%;width:min(1000px,120%);aspect-ratio:1;transform:translateX(-50%);
+  background:radial-gradient(closest-side,rgba(61,230,139,.16),transparent 70%);pointer-events:none}
+.hero__in{position:relative;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:center}
+.hero h1{margin:20px 0 18px}
+.hero h1 em{font-style:normal;background:linear-gradient(96deg,var(--mint),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:32px;padding-top:22px;border-top:1px solid var(--line-2)}
+.trust span{display:flex;align-items:center;gap:9px;font-size:.88rem;color:var(--ink-2)}
+.trust svg{width:17px;height:17px;color:var(--mint);flex:none}
+
+.shot{position:relative;min-width:0}
+.shot__glow{position:absolute;inset:6% 2%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(61,230,139,.28),transparent 72%);filter:blur(18px)}
+.js .shot__glow{animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+.shot img{position:relative;width:100%;height:auto;border-radius:var(--r-lg);
+  -webkit-mask-image:radial-gradient(78% 78% at 52% 46%,#000 62%,transparent 100%);
+  mask-image:radial-gradient(78% 78% at 52% 46%,#000 62%,transparent 100%)}
+.js .shot img{animation:float 8s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.tagf{position:absolute;display:flex;align-items:center;gap:10px;padding:11px 15px;border-radius:14px;z-index:2;
+  background:rgba(8,21,34,.86);border:1px solid var(--line);backdrop-filter:blur(10px);
+  box-shadow:0 22px 46px -24px #000;font-size:.86rem;white-space:nowrap}
+.tagf b{font-weight:660}
+.tagf i{width:9px;height:9px;border-radius:50%;background:var(--mint);flex:none;font-style:normal}
+.js .tagf i{animation:blip 2.4s var(--ease) infinite}
+@keyframes blip{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(61,230,139,.5)}50%{opacity:.65;box-shadow:0 0 0 7px rgba(61,230,139,0)}}
+.tagf--a{top:9%;left:-4%}
+.tagf--b{bottom:14%;right:-2%}
+.js .tagf--a{animation:float 9s ease-in-out .6s infinite}
+.js .tagf--b{animation:float 10.5s ease-in-out 1.4s infinite reverse}
+
+.strip{border-block:1px solid var(--line-2);background:linear-gradient(180deg,rgba(61,230,139,.05),transparent)}
+.strip__in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line-2)}
+.strip__c{background:var(--bg);padding:26px clamp(14px,2vw,26px);text-align:center;min-width:0}
+.strip__c b{display:block;font-family:var(--fm);font-size:clamp(1.5rem,3vw,2.1rem);font-weight:640;letter-spacing:-.04em;color:var(--mint)}
+.strip__c span{display:block;margin-top:6px;font-size:.85rem;color:var(--ink-3)}
+
+.sec{padding-block:var(--pad);position:relative}
+.sec__h{max-width:56ch;display:flex;flex-direction:column;gap:14px}
+.sec--tint{background:linear-gradient(180deg,transparent,rgba(61,230,139,.035),transparent)}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
+.step{position:relative;background:linear-gradient(168deg,rgba(255,255,255,.045),rgba(255,255,255,.01));
+  border:1px solid var(--line);border-radius:var(--r-md);padding:26px 24px;min-width:0;overflow:hidden;
+  transition:transform .35s var(--ease),border-color .3s}
+.step:hover{transform:translateY(-4px);border-color:rgba(61,230,139,.4)}
+.step__n{font-family:var(--fm);font-size:.72rem;letter-spacing:.2em;color:var(--mint)}
+.step__i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin:16px 0 14px;
+  background:rgba(61,230,139,.1);border:1px solid rgba(61,230,139,.28);color:var(--mint)}
+.step__i svg{width:22px;height:22px}
+.step p{font-size:.95rem;color:var(--ink-2);margin-top:8px}
+
+.bots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
+.bot{background:linear-gradient(168deg,rgba(255,255,255,.05),rgba(255,255,255,.012));border:1px solid var(--line);
+  border-radius:var(--r-md);padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0;position:relative;overflow:hidden;
+  transition:transform .35s var(--ease),border-color .3s,box-shadow .35s var(--ease)}
+.bot::after{content:"";position:absolute;left:0;right:100%;top:0;height:2px;background:linear-gradient(90deg,var(--mint),var(--cyan));transition:right .5s var(--ease)}
+.bot:hover{transform:translateY(-5px);border-color:rgba(61,230,139,.35);box-shadow:0 30px 66px -40px #000}
+.bot:hover::after{right:0}
+.bot__t{display:flex;align-items:center;gap:11px}
+.bot__t h3{font-size:1.24rem}
+.bot__tag{margin-left:auto;font-family:var(--fm);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.bot__fig{border:1px solid var(--line-2);border-radius:12px;background:rgba(0,0,0,.3);padding:12px}
+.bot__fig svg{width:100%;height:auto}
+.bot p{font-size:.94rem;color:var(--ink-2)}
+.js .dash-draw{stroke-dasharray:var(--len,340);stroke-dashoffset:var(--len,340)}
+.js .in .dash-draw{stroke-dashoffset:0;transition:stroke-dashoffset 1.4s var(--ease) .2s}
+
+.calc{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:0;margin-top:44px;
+  border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;
+  background:linear-gradient(160deg,rgba(61,230,139,.07),rgba(255,255,255,.012) 52%,rgba(56,217,224,.06))}
+.calc__l{padding:clamp(22px,3vw,36px);border-right:1px solid var(--line)}
+.calc__r{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:18px;min-width:0}
+.fld{margin-bottom:26px}
+.fld:last-child{margin-bottom:0}
+.fld__h{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.fld__h label{font-family:var(--fm);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.fld__h output{margin-left:auto;font-family:var(--fm);font-size:1.15rem;font-weight:620;color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;background:
+  linear-gradient(90deg,var(--mint) 0%,var(--mint) var(--p,50%),rgba(255,255,255,.09) var(--p,50%),rgba(255,255,255,.09) 100%);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;
+  border:4px solid var(--mint);cursor:pointer;box-shadow:0 6px 16px -4px var(--glow);transition:transform .15s var(--ease)}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.12)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--mint);cursor:pointer}
+.segs{display:flex;gap:8px;flex-wrap:wrap}
+.seg{height:40px;padding-inline:16px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.02);
+  font-family:var(--fm);font-size:.82rem;color:var(--ink-2);transition:.25s}
+.seg[aria-pressed="true"]{background:rgba(61,230,139,.14);border-color:rgba(61,230,139,.5);color:var(--mint)}
+.calc__out{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.calc__big{font-family:var(--fm);font-size:clamp(2.4rem,5.6vw,3.6rem);font-weight:640;letter-spacing:-.05em;line-height:1;
+  color:var(--mint);font-variant-numeric:tabular-nums}
+.calc__delta{font-family:var(--fm);font-size:1rem;color:var(--ink-2)}
+.calc__lbl{font-family:var(--fm);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.bars{display:flex;align-items:flex-end;gap:clamp(4px,1vw,9px);height:170px;padding-top:10px;border-bottom:1px solid var(--line-2)}
+.bars li{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.bars i{display:block;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--mint),rgba(56,217,224,.35));
+  height:var(--h,10%);transition:height .55s var(--ease)}
+.bars li:last-child i{background:linear-gradient(180deg,#7CFFC0,var(--mint));box-shadow:0 0 22px -4px var(--glow)}
+.bars__x{display:flex;justify-content:space-between;font-family:var(--fm);font-size:.66rem;color:var(--ink-3);margin-top:8px}
+.disc{font-size:.82rem;color:var(--ink-3);border-top:1px solid var(--line-2);padding-top:14px}
+
+.wal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.wal li{display:flex;align-items:center;gap:12px;padding:16px;border:1px solid var(--line);border-radius:14px;min-width:0;
+  background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.008));
+  transition:transform .3s var(--ease),border-color .3s}
+.wal li:hover{transform:translateY(-3px);border-color:rgba(61,230,139,.35)}
+.wal img{width:28px;height:28px;object-fit:contain;flex:none}
+.wal b{font-size:.94rem;font-weight:560;min-width:0}
+.wal span{margin-left:auto;font-family:var(--fm);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.howto div{padding:20px;border:1px solid var(--line-2);border-radius:14px;background:rgba(255,255,255,.02);min-width:0}
+.howto h4{font-size:.95rem;font-weight:620;margin-bottom:7px;display:flex;align-items:center;gap:9px}
+.howto h4 svg{width:17px;height:17px;color:var(--mint);flex:none}
+.howto p{font-size:.9rem;color:var(--ink-2)}
+.chains{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;align-items:center}
+.chains span{display:flex;align-items:center;gap:9px;padding:9px 14px;border:1px solid var(--line-2);border-radius:999px;
+  font-size:.85rem;color:var(--ink-2)}
+.chains img{width:20px;height:20px;object-fit:contain}
+
+.faq{display:grid;gap:10px;margin-top:40px;max-width:900px}
+.q{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.022);overflow:hidden;transition:border-color .3s,background .3s}
+.q[open]{border-color:rgba(61,230,139,.4);background:rgba(61,230,139,.055)}
+.q summary{display:flex;align-items:center;gap:14px;padding:19px 22px;cursor:pointer;font-size:1.02rem;font-weight:580;list-style:none}
+.q summary::-webkit-details-marker{display:none}
+.q summary::after{content:"";margin-left:auto;width:10px;height:10px;flex:none;border-right:1.8px solid var(--ink-3);
+  border-bottom:1.8px solid var(--ink-3);transform:rotate(45deg) translateY(-3px);transition:transform .3s var(--ease)}
+.q[open] summary::after{transform:rotate(-135deg) translateY(-3px);border-color:var(--mint)}
+.q p{padding:0 22px 20px;font-size:.95rem;color:var(--ink-2);max-width:76ch}
+
+.end{position:relative;padding-block:var(--pad);text-align:center;overflow:hidden}
+.end::before{content:"";position:absolute;left:50%;top:0;width:min(880px,110%);aspect-ratio:2.2/1;transform:translateX(-50%);
+  background:radial-gradient(circle at 50% 0,rgba(61,230,139,.24),transparent 66%);pointer-events:none}
+.end__in{position:relative;display:flex;flex-direction:column;align-items:center;gap:20px}
+.end p{color:var(--ink-2);max-width:48ch}
+
+.ftr{border-top:1px solid var(--line-2);padding-block:36px 30px;background:rgba(0,0,0,.35)}
+.ftr__in{display:flex;flex-wrap:wrap;gap:18px 36px;align-items:center}
+.ftr__nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:10px 26px}
+.ftr__nav a{font-size:.88rem;color:var(--ink-2)}
+.ftr__nav a:hover{color:var(--mint)}
+.ftr__note{margin-top:24px;padding-top:20px;border-top:1px solid var(--line-2);display:flex;flex-wrap:wrap;gap:8px 28px;
+  font-size:.8rem;color:var(--ink-3)}
+
+@media (max-width:1000px){
+  .hero__in{grid-template-columns:1fr;gap:44px}
+  .shot{max-width:520px;margin-inline:auto;width:100%}
+  .steps,.bots,.howto{grid-template-columns:1fr;max-width:560px}
+  .calc{grid-template-columns:1fr}
+  .calc__l{border-right:0;border-bottom:1px solid var(--line)}
+  .wal{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .strip__in{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:820px){
+  .burger{display:grid}
+  .nav{position:fixed;inset:76px 0 auto;margin:0;background:rgba(3,8,15,.97);backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--line);padding:8px var(--gut) 22px;opacity:0;transform:translateY(-10px);
+    pointer-events:none;transition:.3s var(--ease)}
+  .nav.open{opacity:1;transform:none;pointer-events:auto}
+  .nav ul{flex-direction:column;align-items:stretch;gap:0}
+  .nav a{display:block;padding:15px 0;border-bottom:1px solid var(--line-2);font-size:1rem}
+  .hdr .btn--sm{display:none}
+}
+@media (max-width:600px){
+  .wal{grid-template-columns:1fr}
+  .tagf--a{top:2%;left:0;font-size:.78rem;padding:9px 12px}
+  .tagf--b{bottom:6%;right:0;font-size:.78rem;padding:9px 12px}
+  .bars{height:130px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr__in">
+    <a class="brand" href="/" aria-label="Home"></a>
+
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav" id="nav" aria-label="Primary">
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#bots">Bots</a></li>
+        <li><a href="#calculator">Calculator</a></li>
+        <li><a href="#wallets">Wallets</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <a class="btn btn--p btn--sm" href="dashboard/">Enter Dashboard</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap hero__in">
+      <div>
+        <span class="kick rv">Non-custodial · Web3 wallet</span>
+        <h1 class="rv d1"><em>AI Crypto</em><br>Trading Bot</h1>
+        <p class="lead rv d2">Connect your wallet, choose a strategy, and the bot works the market around the clock — while your coins stay exactly where they are.</p>
+
+        <div class="hero__cta rv d3">
+          <a class="btn btn--p" href="dashboard/">Enter Dashboard
+            <svg class="arw" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--g" href="#how">How it works</a>
+        </div>
+
+        <div class="trust rv d3">
+          <span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>No deposit, no account</span>
+          <span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Keys never leave your wallet</span>
+          <span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Revoke in one transaction</span>
+        </div>
+      </div>
+
+      <div class="shot rv d2">
+        <span class="shot__glow" aria-hidden="true"></span>
+        <picture>
+          <source srcset="assets/bot.webp" type="image/webp">
+          <img src="assets/bot.jpg" width="1040" height="880" alt="AI crypto trading bot reading a live candlestick chart" fetchpriority="high" decoding="async">
+        </picture>
+        <span class="tagf tagf--a"><i aria-hidden="true"></i>Bot online · scanning 42 pairs</span>
+        <span class="tagf tagf--b"><b>+2.4%</b> this week</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap">
+      <div class="strip__in">
+        <div class="strip__c"><b>24/7</b><span>Market never closes</span></div>
+        <div class="strip__c"><b>3</b><span>Strategy engines</span></div>
+        <div class="strip__c"><b>7</b><span>EVM networks</span></div>
+        <div class="strip__c"><b>8</b><span>Web3 wallets</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="sec" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="sec__h">
+        <span class="kick rv">Setup</span>
+        <h2 id="how-h" class="rv d1">Running in three steps</h2>
+        <p class="lead rv d2">No sign-up form, no email confirmation, no transfer of funds. The wallet is the login.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step rv">
+          <span class="step__n">STEP 01</span>
+          <span class="step__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="2.6" y="6" width="18.8" height="13" rx="3.4" stroke="currentColor" stroke-width="1.7"/><path d="M2.6 10.4h18.8" stroke="currentColor" stroke-width="1.7"/><circle cx="17" cy="14.8" r="1.7" fill="currentColor"/></svg></span>
+          <h3>Connect a wallet</h3>
+          <p>MetaMask, Trust, Rabby, WalletConnect or a hardware device. One scoped approval, nothing else.</p>
+        </li>
+        <li class="step rv d1">
+          <span class="step__n">STEP 02</span>
+          <span class="step__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 17a9 9 0 0 1 18 0" stroke="currentColor" stroke-width="1.7"/><path d="M12 17l5.4-6.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="17" r="1.9" fill="currentColor"/></svg></span>
+          <h3>Pick a bot and a risk level</h3>
+          <p>DCA, Grid or Momentum. Risk level caps the position size, the profit goal decides when it closes.</p>
+        </li>
+        <li class="step rv d2">
+          <span class="step__n">STEP 03</span>
+          <span class="step__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M20.4 12a8.4 8.4 0 1 1-3.4-6.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M21 4.2v5.2h-5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3>Let it trade</h3>
+          <p>Orders are signed from your wallet on the chains you enabled. Pause any time, revoke any time.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec sec--tint" id="bots" aria-labelledby="bots-h">
+    <div class="wrap">
+      <div class="sec__h">
+        <span class="kick rv">The bots</span>
+        <h2 id="bots-h" class="rv d1">Three ways an AI trading bot can hold a position</h2>
+        <p class="lead rv d2">The model picks the moment. The bot decides the shape of the trade.</p>
+      </div>
+
+      <div class="bots">
+        <article class="bot rv">
+          <div class="bot__t"><h3>DCA Bot</h3><span class="bot__tag">Calm</span></div>
+          <div class="bot__fig">
+            <svg viewBox="0 0 250 92" role="img" aria-label="DCA: equal buys as price falls">
+              <path class="dash-draw" style="--len:330" d="M8 22C46 46 74 30 108 56s70 22 134 8" fill="none" stroke="rgba(233,242,239,.32)" stroke-width="2" stroke-linecap="round"/>
+              <g fill="#3DE68B"><circle cx="40" cy="38" r="4.4"/><circle cx="94" cy="50" r="4.4"/><circle cx="146" cy="66" r="4.4"/><circle cx="200" cy="66" r="4.4"/></g>
+              <g stroke="rgba(61,230,139,.3)" stroke-dasharray="3 4"><path d="M40 38v34M94 50v22M146 66v6M200 66v6"/></g>
+              <path d="M8 84h234" stroke="rgba(233,242,239,.1)"/>
+            </svg>
+          </div>
+          <p>Buys a fixed slice on a schedule. Volatility turns into an average entry instead of a decision you have to make at 3 a.m.</p>
+        </article>
+
+        <article class="bot rv d1">
+          <div class="bot__t"><h3>Grid Bot</h3><span class="bot__tag">Balanced</span></div>
+          <div class="bot__fig">
+            <svg viewBox="0 0 250 92" role="img" aria-label="Grid: buys and sells across levels">
+              <g stroke="rgba(233,242,239,.1)"><path d="M8 24h234M8 42h234M8 60h234M8 76h234"/></g>
+              <path class="dash-draw" style="--len:520" d="M10 62 44 30 78 68 112 34 146 70 182 36 216 64 244 42" fill="none" stroke="#38D9E0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <g><circle cx="44" cy="30" r="4" fill="#FF6B6B"/><circle cx="78" cy="68" r="4" fill="#3DE68B"/><circle cx="112" cy="34" r="4" fill="#FF6B6B"/><circle cx="146" cy="70" r="4" fill="#3DE68B"/><circle cx="182" cy="36" r="4" fill="#FF6B6B"/></g>
+            </svg>
+          </div>
+          <p>Places a ladder of orders across a range and re-arms each rung. Sideways weeks finally start paying rent.</p>
+        </article>
+
+        <article class="bot rv d2">
+          <div class="bot__t"><h3>Momentum Bot</h3><span class="bot__tag">Bold</span></div>
+          <div class="bot__fig">
+            <svg viewBox="0 0 250 92" role="img" aria-label="Momentum: breakout with a trailing stop">
+              <g fill="rgba(61,230,139,.16)">
+                <rect x="16" y="66" width="9" height="18" rx="2"/><rect x="42" y="60" width="9" height="24" rx="2"/>
+                <rect x="68" y="64" width="9" height="20" rx="2"/><rect x="94" y="52" width="9" height="32" rx="2"/>
+                <rect x="120" y="42" width="9" height="42" rx="2"/><rect x="146" y="34" width="9" height="50" rx="2"/>
+                <rect x="172" y="26" width="9" height="58" rx="2"/><rect x="198" y="18" width="9" height="66" rx="2"/>
+              </g>
+              <path d="M8 56h234" stroke="rgba(255,107,107,.36)" stroke-dasharray="4 5"/>
+              <path class="dash-draw" style="--len:340" d="M12 72 46 66 70 70 96 56 122 46 148 38 174 30 200 22 238 10" fill="none" stroke="#3DE68B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p>Enters on confirmed strength and trails the stop behind the move, so a good run does not hand everything back at the top.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="calculator" aria-labelledby="calc-h">
+    <div class="wrap">
+      <div class="sec__h">
+        <span class="kick rv">Calculator</span>
+        <h2 id="calc-h" class="rv d1">See how compounding would look</h2>
+        <p class="lead rv d2">Move the sliders to model a scenario. These are your numbers, not our promises.</p>
+      </div>
+
+      <div class="calc rv d1">
+        <div class="calc__l">
+          <div class="fld">
+            <div class="fld__h"><label for="dep">Starting amount</label><output id="depOut" for="dep">$5,000</output></div>
+            <input type="range" id="dep" min="100" max="50000" step="100" value="5000">
+          </div>
+          <div class="fld">
+            <div class="fld__h"><label for="ret">Monthly result</label><output id="retOut" for="ret">4.0%</output></div>
+            <input type="range" id="ret" min="-3" max="12" step="0.5" value="4">
+          </div>
+          <div class="fld">
+            <div class="fld__h"><label>Horizon</label></div>
+            <div class="segs" id="segs" role="group" aria-label="Horizon">
+              <button class="seg" type="button" data-m="3" aria-pressed="false">3 months</button>
+              <button class="seg" type="button" data-m="6" aria-pressed="false">6 months</button>
+              <button class="seg" type="button" data-m="12" aria-pressed="true">12 months</button>
+              <button class="seg" type="button" data-m="24" aria-pressed="false">24 months</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc__r">
+          <div>
+            <p class="calc__lbl">Projected balance</p>
+            <p class="calc__out">
+              <span class="calc__big" id="total">$8,009</span>
+              <span class="calc__delta" id="delta">+$3,009 · +60.1%</span>
+            </p>
+          </div>
+
+          <div>
+            <ul class="bars" id="bars" aria-hidden="true"></ul>
+            <p class="bars__x"><span id="xa">Month 1</span><span id="xb">Month 12</span></p>
+          </div>
+
+          <p class="disc">Compounding math on a fixed monthly rate — an illustration, not a forecast. Real results move with the market and can be negative; trading digital assets can lose money.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--tint" id="wallets" aria-labelledby="wal-h">
+    <div class="wrap">
+      <div class="sec__h">
+        <span class="kick rv">Web3 wallets</span>
+        <h2 id="wal-h" class="rv d1">Your wallet stays your wallet</h2>
+        <p class="lead rv d2">A Web3 wallet holds your keys on your device. The bot never sees them — it only receives a narrow permission you can withdraw at any moment.</p>
+      </div>
+
+      <ul class="wal">
+        <li class="rv"><img src="assets/wallets/metamask.svg" alt="" width="28" height="28" loading="lazy"><b>MetaMask</b><span>Browser</span></li>
+        <li class="rv"><img src="assets/wallets/rabby.svg" alt="" width="28" height="28" loading="lazy"><b>Rabby</b><span>Browser</span></li>
+        <li class="rv d1"><img src="assets/wallets/trust.png" alt="" width="28" height="28" loading="lazy"><b>Trust</b><span>Mobile</span></li>
+        <li class="rv d1"><img src="assets/wallets/coinbase.png" alt="" width="28" height="28" loading="lazy"><b>Coinbase</b><span>Mobile</span></li>
+        <li class="rv"><img src="assets/wallets/okx.png" alt="" width="28" height="28" loading="lazy"><b>OKX</b><span>Mobile</span></li>
+        <li class="rv"><img src="assets/wallets/walletconnect.svg" alt="" width="28" height="28" loading="lazy"><b>WalletConnect</b><span>QR</span></li>
+        <li class="rv d1"><img src="assets/wallets/ledger.png" alt="" width="28" height="28" loading="lazy"><b>Ledger</b><span>Hardware</span></li>
+        <li class="rv d1"><img src="assets/wallets/trezor.svg" alt="" width="28" height="28" loading="lazy"><b>Trezor</b><span>Hardware</span></li>
+      </ul>
+
+      <div class="howto">
+        <div class="rv">
+          <h4><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="8" width="14" height="9" rx="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M6.6 8V6a3.4 3.4 0 0 1 6.8 0v2" stroke="currentColor" stroke-width="1.6"/></svg>What you approve</h4>
+          <p>A spending allowance limited to the pairs you enabled, on the networks you switched on. Nothing outside that list is reachable.</p>
+        </div>
+        <div class="rv d1">
+          <h4><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5l6.2 2.8v4.3c0 3.6-2.6 6.6-6.2 7.8-3.6-1.2-6.2-4.2-6.2-7.8V5.3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>What stays private</h4>
+          <p>Your seed phrase and private keys never touch this site. No legitimate app will ever ask you to type them anywhere.</p>
+        </div>
+        <div class="rv d2">
+          <h4><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M17 10a7 7 0 1 1-2.8-5.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17.5 3.4v4.2h-4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>How you undo it</h4>
+          <p>Revoke the allowance from your wallet and the bot's access ends with that single transaction — no ticket, no waiting on us.</p>
+        </div>
+      </div>
+
+      <div class="chains rv d1">
+        <span><img src="assets/networks/ethereum.png" alt="" width="20" height="20" loading="lazy">Ethereum</span>
+        <span><img src="assets/networks/arbitrum.svg" alt="" width="20" height="20" loading="lazy">Arbitrum</span>
+        <span><img src="assets/networks/base.svg" alt="" width="20" height="20" loading="lazy">Base</span>
+        <span><img src="assets/networks/optimism.svg" alt="" width="20" height="20" loading="lazy">Optimism</span>
+        <span><img src="assets/networks/polygon.svg" alt="" width="20" height="20" loading="lazy">Polygon</span>
+        <span><img src="assets/networks/bnb.svg" alt="" width="20" height="20" loading="lazy">BNB Chain</span>
+        <span><img src="assets/networks/avalanche.svg" alt="" width="20" height="20" loading="lazy">Avalanche</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="sec__h">
+        <span class="kick rv">FAQ</span>
+        <h2 id="faq-h" class="rv d1">Short answers</h2>
+      </div>
+
+      <div class="faq">
+        <details class="q rv"><summary>What is an AI crypto trading bot?</summary>
+          <p>Software that watches the market for you and places orders by a rule you set. The AI part ranks setups across pairs and chains; the bot applies your risk cap and profit goal, then signs the trade from your wallet.</p></details>
+        <details class="q rv"><summary>Do I send my crypto anywhere?</summary>
+          <p>No. There is no deposit address. Your coins stay in your Web3 wallet and the bot trades through a permission scoped to the pairs you enabled.</p></details>
+        <details class="q rv"><summary>Can the bot lose money?</summary>
+          <p>Yes. Any strategy can be wrong, and crypto markets move fast in both directions. Risk caps and stops limit the size of a mistake — they cannot remove it.</p></details>
+        <details class="q rv"><summary>How do I stop it?</summary>
+          <p>Pause halts new orders immediately. Revoking the allowance in your wallet removes access entirely, in one transaction.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="wrap end__in">
+      <span class="kick rv">Ready when you are</span>
+      <h2 class="rv d1">Let the bot take the night shift</h2>
+      <p class="rv d2">Connect a wallet, pick a strategy, and stop watching charts you did not plan to watch.</p>
+      <p class="rv d3">
+        <a class="btn btn--p" href="dashboard/">Enter Dashboard
+          <svg class="arw" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__in">
+      <a class="brand" href="/" aria-label="Home"></a>
+      <nav class="ftr__nav" aria-label="Footer">
+        <a href="#how">How it works</a><a href="#bots">Bots</a><a href="#calculator">Calculator</a>
+        <a href="#wallets">Wallets</a><a href="#faq">FAQ</a><a href="dashboard/">Dashboard</a>
+      </nav>
+    </div>
+    <div class="ftr__note">
+      <span>Non-custodial — funds never leave your wallet.</span>
+      <span>Trading digital assets carries risk, including loss of capital. Not investment advice.</span>
+      <span>© 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var hdr = document.getElementById('hdr');
+  var onScroll = function(){ hdr.classList.toggle('stuck', window.scrollY > 10); };
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  var burger = document.getElementById('burger'), nav = document.getElementById('nav');
+  burger.addEventListener('click', function(){
+    var open = burger.getAttribute('aria-expanded') === 'true';
+    burger.setAttribute('aria-expanded', String(!open));
+    nav.classList.toggle('open', !open);
+  });
+  nav.addEventListener('click', function(e){
+    if (e.target.tagName === 'A'){ burger.setAttribute('aria-expanded','false'); nav.classList.remove('open'); }
+  });
+
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if (!en.isIntersecting) return;
+        en.target.classList.add('in');
+        io.unobserve(en.target);
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:.14});
+    document.querySelectorAll('.rv, .bot').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var dep = document.getElementById('dep'), ret = document.getElementById('ret'),
+      depOut = document.getElementById('depOut'), retOut = document.getElementById('retOut'),
+      total = document.getElementById('total'), delta = document.getElementById('delta'),
+      bars = document.getElementById('bars'), xa = document.getElementById('xa'), xb = document.getElementById('xb'),
+      months = 12;
+
+  var money = function(n){
+    return '$' + Math.round(n).toLocaleString('en-US');
+  };
+  var paint = function(el){
+    el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%');
+  };
+
+  var render = function(){
+    var d = Number(dep.value), r = Number(ret.value) / 100;
+    depOut.textContent = money(d);
+    retOut.textContent = (r * 100).toFixed(1) + '%';
+
+    var series = [], v = d;
+    for (var i = 1; i <= months; i++){ v = v * (1 + r); series.push(v); }
+    var end = series[series.length - 1];
+
+    total.textContent = money(end);
+    total.style.color = end >= d ? 'var(--mint)' : 'var(--rose)';
+    var diff = end - d;
+    delta.textContent = (diff >= 0 ? '+' : '−') + money(Math.abs(diff)) + ' · ' + (diff >= 0 ? '+' : '−') + Math.abs(diff / d * 100).toFixed(1) + '%';
+
+    var maxV = Math.max.apply(null, series.concat([d]));
+    var minV = Math.min.apply(null, series.concat([d]));
+    var span = Math.max(maxV - minV, 1);
+    bars.innerHTML = '';
+    series.forEach(function(val){
+      var li = document.createElement('li');
+      var h = 12 + ((val - minV) / span) * 84;
+      li.innerHTML = '<i style="height:' + h.toFixed(1) + '%"></i>';
+      bars.appendChild(li);
+    });
+    xa.textContent = 'Month 1';
+    xb.textContent = 'Month ' + months;
+  };
+
+  [dep, ret].forEach(function(el){
+    paint(el);
+    el.addEventListener('input', function(){ paint(el); render(); });
+  });
+
+  document.querySelectorAll('.seg').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.seg').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      months = Number(b.getAttribute('data-m'));
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
